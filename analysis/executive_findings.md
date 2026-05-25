@@ -1,15 +1,9 @@
 # Executive Findings
 
-## What I analyzed
+1. The top commercialization opportunity is Municipal seasonal fleet readiness offer with an opportunity score of 78.9. The score is strongest where customer urgency, engineering fit, and launch readiness overlap.
+2. The strongest modeled buyer segment is National fleet operators with a product-market-fit score of 85.4.
+3. VOC should be run as a decision system, not a note-taking exercise. Each customer question should map to proof, owner, next action, and launch gate.
+4. Competitive positioning should emphasize repeatable modification quality, compliance documentation, and buyer visibility rather than price alone.
+5. The best capstone presentation should recommend a focused pilot, a launch readiness gate, and a campaign plan that sales and leadership can actually use.
 
-I joined 5,040 daily metric rows, 760 source events, and 220 action candidates for specialty vehicle product commercialization, VOC research, and launch planning.
-
-## Findings
-
-- The highest-priority product opportunity is PRO004 with a priority score of 110.19.
-- The top queue combines 53.4 average risk with 79.6 quality score and $987,559 estimated impact.
-- The strongest use case is turning repeated stakeholder questions into a ranked operating digest.
-
-## Recommendation
-
-Prioritize the top queue before scaling more dashboards. The project should help leaders decide which product opportunity risks need action, validation, or monitoring.
+Recommendation: move the top opportunity into a design partner or commercialization package, then use the VOC queue to resolve the riskiest claims before expanding campaign spend.

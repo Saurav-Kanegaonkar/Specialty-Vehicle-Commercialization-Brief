@@ -1,0 +1,6 @@
+segment_id,buyer_segment,core_need,urgency_score,sales_access_score,willingness_to_pay_score,proof_of_value_score,product_market_fit_score,best_entry_product,recommended_voc_event
+SEG-01,National fleet operators,Reduce delivery uncertainty and standardize modified vehicles across regions.,91,76,83,88,85.4,Municipal seasonal fleet readiness offer,Trade-show booth intercept
+SEG-02,OEM program managers,"Protect ship-through speed while adding compliant, repeatable modification packages.",84,82,79,86,82.9,Alternative fuel spec validation service,Trade-show booth intercept
+SEG-04,Municipal and vocational fleets,"Match specialty trucks to route safety, seasonal timing, and curb-side visibility needs.",86,67,74,81,78.1,Alternative fuel spec validation service,Engineering demo review
+SEG-03,Dealer and body-builder networks,Spec the right chassis and modification package before build slots are locked.,73,78,71,69,72.6,Work truck body install accelerator,Engineering demo review
+SEG-05,Clean technology partners,"Move electric, hybrid, and fuel-cell systems from prototype to repeatable production.",78,61,70,74,71.7,Alternative fuel spec validation service,Engineering demo review

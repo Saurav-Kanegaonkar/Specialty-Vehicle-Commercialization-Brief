@@ -1,17 +1,20 @@
--- Priority queue foundation
-select
-  entity_id,
-  avg(risk_score) as avg_risk_score,
-  avg(quality_score) as avg_quality_score,
-  sum(value_pool) as value_pool
-from daily_metrics
-group by 1
-order by avg_risk_score desc;
+-- 1. Highest priority product opportunities.
+select opportunity_id, product_concept, decision_lane, opportunity_score
+from product_opportunities
+order by opportunity_score desc;
 
--- Action readiness
-select
-  action_type,
-  avg(expected_lift_pct) as expected_lift,
-  avg(effort_hours) as effort_hours
-from recommended_actions
-group by 1;
+-- 2. VOC questions that need leadership follow-up.
+select voc_id, product_concept, buyer_segment, customer_question, voc_priority_score
+from voc_signals
+order by voc_priority_score desc;
+
+-- 3. Launch gates with unresolved risk.
+select gate_id, product_concept, gate, gate_score, risk_to_resolve, owner_action
+from launch_gates
+where gate in ('Pilot', 'Discovery')
+order by gate_score desc;
+
+-- 4. Campaign channels with the strongest fit.
+select campaign_id, product_concept, target_segment, channel, primary_metric, campaign_fit_score
+from campaign_plan
+order by campaign_fit_score desc;

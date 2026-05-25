@@ -1,1 +1,548 @@
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#141827;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.shell{max-width:1180px;margin:auto;padding:34px}.hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:stretch}.hero h1{font-size:58px;line-height:.94;margin:0;max-width:760px}.eyebrow{margin:0 0 10px;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:900}.hero aside,.panel,.metrics article,.recommendations article{background:#fff;border:1px solid #d9dee8;border-radius:2px;box-shadow:0 20px 54px rgb(16 24 40 / 12%)}.hero aside{padding:22px;display:grid;align-content:end;gap:10px}.hero aside b{font-size:13px;color:var(--accent);text-transform:uppercase}.hero aside span{font-size:18px;line-height:1.45;color:#596579}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}.metrics article{padding:18px}.metrics span{display:block;color:#667085;font-weight:800}.metrics strong{display:block;font-size:34px;margin:8px 0}.metrics em{font-style:normal;color:var(--accent);font-weight:900}.main-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.panel{padding:22px}.panel h2{margin:0 0 14px;font-size:30px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #e4e9f2;padding:12px;text-align:left}th{font-size:12px;text-transform:uppercase;color:#667085}.narrative p{line-height:1.62;color:#596579;border-top:1px solid #e4e9f2;padding-top:12px}.recommendations{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.recommendations article{padding:18px;border-top:5px solid var(--accent)}.recommendations b{color:var(--accent)}.recommendations h3{font-size:24px;margin:8px 0}.recommendations p{color:#596579;line-height:1.5}@media(max-width:900px){.hero,.metrics,.main-grid,.recommendations{grid-template-columns:1fr}.shell{padding:18px}.hero h1{font-size:40px}}
+:root {
+  --ink: #17202a;
+  --muted: #5a6675;
+  --line: #d8dee7;
+  --paper: #ffffff;
+  --wash: #f3f6f3;
+  --green: #1f7a5c;
+  --green-soft: #dfeee7;
+  --blue: #315f8c;
+  --blue-soft: #dfeaf5;
+  --gold: #a56418;
+  --gold-soft: #f5ead7;
+  --coral: #b45545;
+  --coral-soft: #f7e1db;
+  --slate: #586373;
+  --slate-soft: #e8ecef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--wash);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 840px;
+  margin-bottom: 18px;
+  font-size: 56px;
+  line-height: 1;
+}
+
+.summary-text {
+  max-width: 780px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.hero-aside,
+.metric-card,
+.decision-card,
+.recommendation,
+.method-card,
+.voc-card,
+.segment-card,
+.opportunity-card,
+.launch-card,
+.campaign-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 18px 45px rgb(23 32 42 / 8%);
+}
+
+.hero-aside {
+  display: grid;
+  align-content: end;
+  gap: 10px;
+  padding: 24px;
+}
+
+.hero-aside span {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.hero-aside strong {
+  font-size: 22px;
+  line-height: 1.28;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 26px 0 18px;
+}
+
+.metric-card {
+  min-height: 126px;
+  padding: 18px;
+  border-top: 5px solid var(--green);
+}
+
+.metric-card.blue {
+  border-top-color: var(--blue);
+}
+
+.metric-card.gold {
+  border-top-color: var(--gold);
+}
+
+.metric-card.coral {
+  border-top-color: var(--coral);
+}
+
+.metric-card .label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.metric-card strong {
+  display: block;
+  margin: 8px 0;
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.08;
+}
+
+.metric-card small {
+  color: var(--muted);
+  font-weight: 750;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 20px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #eaf0ec;
+}
+
+.tab {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-weight: 850;
+}
+
+.tab.active {
+  border-color: var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgb(23 32 42 / 8%);
+}
+
+.surface {
+  animation: rise .2s ease-out;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.brief-grid,
+.split-surface {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(320px, .82fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.decision-stack,
+.recommendation-panel,
+.market-column {
+  min-width: 0;
+}
+
+.decision-stack h2,
+.recommendation-panel h2,
+.market-column h2,
+.section-head h2 {
+  margin-bottom: 14px;
+  font-size: 30px;
+  line-height: 1.08;
+}
+
+.decision-card,
+.voc-card,
+.segment-card,
+.opportunity-card,
+.launch-card,
+.campaign-card {
+  margin-bottom: 14px;
+  padding: 18px;
+}
+
+.decision-card {
+  border-left: 6px solid var(--green);
+}
+
+.decision-card.watch {
+  border-left-color: var(--gold);
+}
+
+.decision-card.hold {
+  border-left-color: var(--slate);
+}
+
+.card-top,
+.bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.section-head {
+  margin-top: 6px;
+  margin-bottom: 14px;
+}
+
+.section-head.compact {
+  margin-top: 22px;
+}
+
+.rank {
+  color: var(--green);
+  font-size: 18px;
+  font-weight: 950;
+}
+
+.decision-card h3,
+.voc-card h3,
+.segment-card h3,
+.opportunity-card h3,
+.launch-card h3,
+.campaign-card h3 {
+  margin: 10px 0 8px;
+  font-size: 22px;
+  line-height: 1.12;
+}
+
+.decision-card p,
+.recommendation p,
+.method-card p,
+.voc-card p,
+.segment-card p,
+.opportunity-card p,
+.launch-card p,
+.campaign-card p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.decision-card small,
+.voc-card small,
+.segment-card small,
+.launch-card small,
+.campaign-card small {
+  display: block;
+  margin-top: 12px;
+  color: var(--slate);
+  font-weight: 750;
+  line-height: 1.45;
+}
+
+.recommendation {
+  margin-bottom: 14px;
+  padding: 18px;
+  border-top: 5px solid var(--blue);
+}
+
+.recommendation span,
+.method-card span,
+.opportunity-card span,
+.campaign-card span,
+.launch-card .card-top > span,
+.voc-card .card-top > span,
+.segment-card .card-top > span {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.recommendation h3 {
+  margin: 8px 0;
+  font-size: 20px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.badge.design-partner-pilot,
+.badge.pilot {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.badge.voc-sprint,
+.badge.discovery {
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.badge.hold {
+  background: var(--slate-soft);
+  color: var(--slate);
+}
+
+.bar {
+  margin-top: 12px;
+}
+
+.bar-top {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.bar-top b {
+  color: var(--ink);
+}
+
+.bar-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--green-soft);
+}
+
+.bar-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+}
+
+.bar-track.blue {
+  background: var(--blue-soft);
+}
+
+.bar-track.blue i {
+  background: var(--blue);
+}
+
+.bar-track.gold {
+  background: var(--gold-soft);
+}
+
+.bar-track.gold i {
+  background: var(--gold);
+}
+
+.bar-track.coral {
+  background: var(--coral-soft);
+}
+
+.bar-track.coral i {
+  background: var(--coral);
+}
+
+.method-grid,
+.opportunity-grid,
+.launch-board,
+.campaign-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.method-card {
+  padding: 16px;
+}
+
+.method-card span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--blue);
+}
+
+.voc-card {
+  border-left: 5px solid var(--coral);
+}
+
+.segment-card {
+  border-left: 5px solid var(--blue);
+}
+
+.opportunity-card {
+  min-height: 228px;
+  border-top: 5px solid var(--gold);
+}
+
+.launch-card {
+  min-height: 232px;
+  border-top: 5px solid var(--blue);
+}
+
+.launch-card.launch {
+  border-top-color: var(--green);
+}
+
+.launch-card.discovery {
+  border-top-color: var(--gold);
+}
+
+.campaign-card {
+  border-left: 5px solid var(--green);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 18px 45px rgb(23 32 42 / 8%);
+}
+
+.data-table th,
+.data-table td {
+  padding: 13px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table th {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.data-table td {
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.data-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  margin: -8px 0 14px;
+}
+
+.controls label {
+  color: var(--muted);
+  font-weight: 850;
+}
+
+.controls select {
+  min-height: 38px;
+  margin-left: 10px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.error {
+  max-width: 760px;
+}
+
+@media (max-width: 960px) {
+  .shell {
+    padding: 18px;
+  }
+
+  .hero,
+  .metrics,
+  .brief-grid,
+  .split-surface,
+  .method-grid,
+  .opportunity-grid,
+  .launch-board,
+  .campaign-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  .hero-aside {
+    min-height: 180px;
+  }
+}
